@@ -2,7 +2,9 @@ HTSJDK is a Java library that uses a mixture of Scala w/[Scalatest](http://www.s
 
 ## Testing w/Java & TestNG
 
-To write a test in Java you simply need to create a new class that extends `htsjdk.HtsjdkTest`.  `HtsjdkTest` is a superclass that creates a bridge between TestNG and Scalatest and allows tests to be written using TestNG constructs (e.g. `@Test` and `Assert.assert()`, but be run by Scalatest.  There are hundreds of examples of TestNG tests in HTSJDK to serve as examples if you are unfamiliar.
+To write a test in Java you simply need to create a new class that extends `htsjdk.HtsjdkTest`.  `HtsjdkTest` is a superclass that creates a bridge between TestNG and Scalatest and allows tests to be written using TestNG constructs (e.g. `@Test` and `Assert.assert()`, but be run by Scalatest.  There are hundreds of examples of TestNG tests in HTSJDK to serve as examples if you are unfamiliar. 
+
+**Location**: Place your Java test under the java subdirectory in `src/test/java`
 
 ## Testing w/Scala & Scalatest
 
@@ -16,6 +18,8 @@ To create a test using Scalatest create a scala class that extends `htsjdk.UnitS
 1. A brief introduction to scala: http://docs.scala-lang.org/tutorials/scala-for-java-programmers.html
 2. A simple test in HTSJDK: https://github.com/samtools/htsjdk/blob/master/src/test/scala/htsjdk/samtools/util/StringUtilTest.scala
 3. The Scalatest documentation on Matchers: http://www.scalatest.org/user_guide/using_matchers
+
+**Location**: Place your Scala test under the scala subdirectory in `src/test/scala`
 
 Let's take a look at the tests for `StringUtil.hammingDistance()` in more detail:
 
