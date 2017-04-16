@@ -1,4 +1,4 @@
-HTSJDK is a Java library that uses a mixture of Scala w/[Scalatest](http://www.scalatest.org/) and Java w/[TestNG](http://testng.org/doc/) for testing.  For new tests Scala and Scalatest should be preferred due to their greater readability.  Tests are run via the gradle `test` task, which invokes Scalatest which in turn runs all Scalatest suites and all of HTSJDK's TestNG suites.
+HTSJDK is a Java library that uses a mixture of Scala w/[Scalatest](http://www.scalatest.org/) and Java w/[TestNG](http://testng.org/doc/) for testing.  Tests are run via the gradle `test` task, which invokes Scalatest which in turn runs all Scalatest suites and all of HTSJDK's TestNG suites. 
 
 ## Testing w/Java & TestNG
 
@@ -6,7 +6,7 @@ To write a test in Java you simply need to create a new class that extends `htsj
 
 ## Testing w/Scala & Scalatest
 
-NOTE: Since HTSJDK is a Java library, not all developers are familiar with Scala.  As a result care should be taken to use features of scala in a way that is relatively easy for Java developers to read and understand.  Specifically the following should probably be avoided:
+NOTE: Since HTSJDK is a Java library, not all developers are familiar with Scala.  As a result care should be taken to use features of Scala in a way that is relatively easy for Java developers to read and understand.  Specifically the following should probably be avoided:
 * Defining methods using operator-like names
 * Type gymnastics
 * Overuse of `_` as the default parameter name
@@ -46,12 +46,12 @@ Let's take a look at the tests for `StringUtil.hammingDistance()` in more detail
 
 The general form of a single test within a suite is:
 ```scala
-["ThingBeingTested"|it] should "desired behaviour" in {
+["ThingBeingTested"|it] should "desired behavior" in {
     test code
 }
 ```
 
-The first time some class or method is tested you use it's name, in quotes, to the left of `should`.  For subsequent tests you use the shorthand `it` to refer to the last thing tested. This both helps identify where the thing being tested changes, and helps IDEs group tests together when running interactively.  To the right of the `should` you should define small and specific test cases, so that when the test fails it's immediately apparent what failed.  For example, the five test cases above are vastly preferable to a single `"StringUtil.hammingDistance" should work as expected` in { ... }` that then contains multiple tests.
+The first time some class or method is tested you use its name, in quotes, to the left of `should`.  For subsequent tests you use the shorthand `it` to refer to the last thing tested. This both helps identify where the thing being tested changes, and helps IDEs group tests together when running interactively.  To the right of the `should` you should define small and specific test cases, so that when the test fails it's immediately apparent what failed.  For example, the five test cases above are vastly preferable to a single `"StringUtil.hammingDistance" should work as expected` in { ... }` that then contains multiple tests.
 
 Within a test case, you write code that executes the desired code and then uses matchers (`should` statements) to verify the outputs. The following shows some useful examples, but there are lots of options so take a look at the scalatest docs!:
 
@@ -60,14 +60,14 @@ x shouldBe true // x must == true
 x shouldBe 7    // x must == 7
 x shouldBe 7.0 +- 0.001  // x must be between 6.999 and 7.001
 xs should have length 10 // xs must be a String or array or collection-like object with length 10
-xs shouldBe emtpy        // xs must be a type with an isEmpty method that returns true
+xs shouldBe empty        // xs must be a type with an isEmpty method that returns true
 xs should contain theSameElementsAs Seq(1,2,3) // xs must be a collection type containing three elements (1,2,3) in any order
-xs should contain theSameElementsInTheSameOrderAs Seq(1,2,3) // yada yada yada
+xs should contain theSameElementsInTheSameOrderAs Seq(1,2,3) // xs must be a (sorted) collection type containing three elements (1,2,3) in that order
 ```
 
 There's also a nice syntax for testing that code throws an exception:
 ```scala
-"throw" should "really throw an exception or something is seriously broken" in {
+"throw" should "throw an exception or something is seriously broken" in {
    an[SAMFormatException] shouldBe thrownBy { throw new SAMFormatException("Yikes!") }
 }
 ```
@@ -82,4 +82,4 @@ The `should` statements can be thought of as special syntax that _generates_ a t
   }
 ```
 
-This code generates two test cases, because the `foreach` body is executed twice - each time being handed a three tuple with a pair of strings (`s1` and `s2` as we've called them) and the expected distance between them.  Scala's _quasiquote_ syntax (`s""`) is used to interpolate variables into a String to give each test case it's only unique name.
+This code generates two test cases, because the `foreach` body is executed twice - each time being handed a three tuple with a pair of strings (`s1` and `s2` as we've called them) and the expected distance between them.  Scala's _quasiquote_ syntax (`s""`) is used to interpolate variables into a String to give each test case its unique name.
