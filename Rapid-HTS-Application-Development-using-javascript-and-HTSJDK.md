@@ -4,6 +4,8 @@ Using the  Nashorn engine '**jjs**' ( https://docs.oracle.com/javase/8/docs/tech
 
 ## Example
 
+### Working with VCF files
+
 The following javascript program converts a VCF file to a BED file.
 
 
@@ -45,3 +47,33 @@ Invocation:
 ```bash
 jjs -cp `find htsjdk/ -name "*.jar" |tr "\n" ":"` script.js -- input.vcf
 ``` 
+
+### Working with BAM files
+
+The following javascript program count the number of records in a set of BAM files:
+
+```javascript
+var out=java.lang.System.out;
+var File = Java.type("java.io.File");
+var SamReaderFactory = Java.type("htsjdk.samtools.SamReaderFactory");
+
+for(var idx in arguments)
+	{
+	var n=0;
+	var samReader =  SamReaderFactory.makeDefault().open(new File(arguments[idx]));
+	var iter=samReader.iterator();
+		while(iter.hasNext()) {
+		var rec=iter.next();
+		n++;
+		}
+
+	samReader.close();
+	out.println(arguments[idx]+"\t"+n);
+	}
+```
+
+invocation:
+
+```
+jjs -cp `find dist build/libs -name "*.jar"  | tr "\n" ":"` script.js -- in1.bam in2.sam
+```
