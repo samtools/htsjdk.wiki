@@ -77,3 +77,53 @@ invocation:
 ```
 jjs -cp `find dist build/libs -name "*.jar"  | tr "\n" ":"` script.js -- in1.bam in2.sam
 ```
+#### Example: filtering read pairs where at least one read match a regex;
+
+see https://bioinformatics.stackexchange.com/questions/2812/filter-bam-file-for-read-pairs-where-one-or-both-of-the-reads-starts-with-a-give
+
+```
+java -jar /path/to/picard.jar SortSam I=in.bam O=/dev/stdout  SO=queryname |\
+jjs -cp /path/to/picard.jar  script.js |\
+samtools sort -T TMP -o out.bam - 
+```
+
+with script.js :
+
+
+```javascript
+var out=java.lang.System.out;
+var File = Java.type("java.io.File");
+var SamReaderFactory = Java.type("htsjdk.samtools.SamReaderFactory");
+var SamInputResource = Java.type("htsjdk.samtools.SamInputResource");
+var SAMFileWriterFactory = Java.type("htsjdk.samtools.SAMFileWriterFactory");
+var samReader =  SamReaderFactory.makeDefault().open(SamInputResource.of(java.lang.System.in));
+var samWriter =  new SAMFileWriterFactory().makeBAMWriter(samReader.getFileHeader(),true,java.lang.System.out);
+var iter=samReader.iterator();
+var buffer=[];
+for(;;)
+   		{
+		var rec=null;
+		if(iter.hasNext()) rec=iter.next();
+		if(rec==null || (buffer.length>0 && !rec.getReadName().equals(buffer[0].getReadName())))
+			{
+			var i=0;
+			for(i=0;i< buffer.length;++i)
+				{
+				if(buffer[i].getReadString().match(/^AAAA/)) break;
+				}
+			if(i!=buffer.length)
+				{
+				for(i=0;i< buffer.length ;++i)
+					{
+					samWriter.addAlignment(buffer[i]);
+					}
+				}
+			if(rec==null) break;
+			buffer=[];
+			}
+		buffer.push(rec);
+		}
+
+samReader.close();
+samWriter.close();
+```
