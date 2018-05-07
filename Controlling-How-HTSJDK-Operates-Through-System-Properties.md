@@ -1,5 +1,5 @@
 
-Various system properties can be specified to control how HTSJDK operates (see [Source](https://github.com/samtools/htsjdk/edit/master/src/main/java/htsjdk/samtools/Defaults.java)). 
+Various system properties can be specified to control how HTSJDK operates (see [Source](https://github.com/samtools/htsjdk/blob/master/src/main/java/htsjdk/samtools/Defaults.java)). 
 Each property described below should be prefixed with `samjdk` (ex. `-Dsamdjk.create_index=true` on the command line).
 
 
